@@ -1,0 +1,19 @@
+node_modules/
+.pnpm-store/
+.turbo/
+.next/
+.expo/
+dist/
+dist-web/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+supabase/.branches/
+supabase/.temp/
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+graft/

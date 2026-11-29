@@ -1,0 +1,11 @@
+{
+    "schema_version": 2,
+    "commit": "HEAD",
+    "indexed_at": "2026-07-27T09:44:28Z",
+    "project": "onya",
+    "nodes": 761,
+    "edges": 1551,
+    "original_size": 2293760,
+    "compressed_size": 197711,
+    "compression_level": 3
+}

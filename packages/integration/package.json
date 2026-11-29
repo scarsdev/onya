@@ -1,0 +1,14 @@
+{
+  "name": "@onya/integration",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.110.8"
+  },
+  "devDependencies": {
+    "vitest": "4.1.2"
+  }
+}

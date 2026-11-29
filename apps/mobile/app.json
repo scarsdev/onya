@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "ONYA",
+    "slug": "onya",
+    "scheme": "onya",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-notifications",
+      "expo-apple-authentication",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow ONYA to use Face ID to unlock your signed-in delivery account."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow ONYA to scan secure pickup and delivery handoff codes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow ONYA to capture pickup and delivery proof.",
+          "photosPermission": "Allow ONYA to add profile and verification images."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow ONYA to share your location with the customer while you complete an active delivery.",
+          "locationWhenInUsePermission": "Allow ONYA to use your location for pickup navigation and active deliveries.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "expo-sharing"
+    ],
+    "ios": {
+      "bundleIdentifier": "au.com.onya.marketplace",
+      "supportsTablet": true,
+      "appleTeamId": "M4B4T57P73",
+      "usesAppleSignIn": true
+    },
+    "android": {
+      "package": "au.com.onya.marketplace"
+    }
+  }
+}

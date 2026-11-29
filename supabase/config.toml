@@ -1,0 +1,81 @@
+project_id = "onya"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:8081"
+external_url = "http://192.168.199.248:54321/auth/v1"
+additional_redirect_urls = ["onya://**"]
+enable_signup = true
+
+[auth.external.apple]
+enabled = true
+client_id = "au.com.onya.marketplace"
+secret = "native-id-token-only"
+skip_nonce_check = false
+
+[auth.rate_limit]
+email_sent = 10
+sms_sent = 30
+
+[auth.email.smtp]
+enabled = true
+host = "smtp-relay.brevo.com"
+port = 587
+user = "env(SUPABASE_AUTH_SMTP_USER)"
+pass = "env(SUPABASE_AUTH_SMTP_PASS)"
+admin_email = "env(SUPABASE_AUTH_SMTP_ADMIN_EMAIL)"
+sender_name = "ONYA"
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = true
+
+[auth.sms.test_otp]
+"61400000000" = "123456"
+
+# To send real verification codes locally, add the three
+# SUPABASE_AUTH_SMS_TWILIO_* values to the ignored root .env, then uncomment
+# this block and restart the local Supabase stack.
+#
+# [auth.sms.twilio]
+# enabled = true
+# account_sid = "env(SUPABASE_AUTH_SMS_TWILIO_ACCOUNT_SID)"
+# message_service_sid = "env(SUPABASE_AUTH_SMS_TWILIO_MESSAGE_SERVICE_SID)"
+# auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+
+[storage]
+enabled = true
+file_size_limit = "25MiB"
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.stripe-dispute-resolution]
+verify_jwt = false
+
+[functions.push-dispatch]
+verify_jwt = false
+
+[functions.resolve-delivery-route]
+verify_jwt = true
+
+[functions.stripe-business-checkout]
+verify_jwt = true
+
+[functions.stripe-business-portal]
+verify_jwt = true
